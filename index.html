@@ -4,328 +4,373 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Muhammad Rizwan — AI/ML Engineer</title>
+<meta name="description" content="Muhammad Rizwan — AI/ML Engineer from Lahore, Pakistan. Multilingual NLP, RAG pipelines, computer vision and production AI APIs.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg: #0d0f13;
-    --card: #151820;
-    --border: #232733;
-    --text: #f0f1f4;
-    --text-dim: #9aa1af;
-    --text-faint: #5c6270;
-    --blue: #5b8cff;
-    --blue-soft: rgba(91,140,255,0.1);
-    --green: #3ecf8e;
+    --bg:#07090f;
+    --bg2:#0b0e16;
+    --card:rgba(255,255,255,0.03);
+    --card-border:rgba(255,255,255,0.08);
+    --text:#f2f4f8;
+    --dim:#a7aebc;
+    --faint:#6b7280;
+    --blue:#5b8cff;
+    --cyan:#22d3ee;
+    --violet:#a78bfa;
+    --green:#3ecf8e;
+    --grad:linear-gradient(92deg,#5b8cff 0%,#22d3ee 50%,#a78bfa 100%);
   }
   *{margin:0;padding:0;box-sizing:border-box;}
   html{scroll-behavior:smooth;}
-  body{
-    background:var(--bg);
-    color:var(--text);
-    font-family:'Inter',sans-serif;
-    line-height:1.6;
-  }
+  body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;line-height:1.65;overflow-x:hidden;}
   a{color:inherit;text-decoration:none;}
   img{display:block;max-width:100%;}
-  .wrap{max-width:920px;margin:0 auto;padding:0 24px;}
+  .wrap{max-width:1020px;margin:0 auto;padding:0 24px;position:relative;z-index:1;}
+
+  /* background glow */
+  .glow{position:fixed;inset:0;z-index:0;pointer-events:none;
+    background:
+      radial-gradient(700px 420px at 15% -5%, rgba(91,140,255,0.16), transparent 60%),
+      radial-gradient(700px 420px at 85% 0%, rgba(167,139,250,0.13), transparent 60%),
+      radial-gradient(900px 500px at 50% 110%, rgba(34,211,238,0.08), transparent 60%),
+      var(--bg);
+  }
 
   /* NAV */
-  nav{position:sticky;top:0;z-index:50;background:rgba(13,15,19,0.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);}
+  nav{position:sticky;top:0;z-index:50;background:rgba(7,9,15,0.78);backdrop-filter:blur(14px);border-bottom:1px solid var(--card-border);}
   nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;}
-  .brand{font-weight:700;font-size:16px;}
-  .navlinks{display:flex;gap:28px;font-size:14px;color:var(--text-dim);}
+  .brand{font-family:'Sora',sans-serif;font-weight:800;font-size:17px;letter-spacing:-0.01em;}
+  .brand span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .navlinks{display:flex;gap:28px;font-size:14px;color:var(--dim);font-weight:500;}
+  .navlinks a{transition:color .2s;}
   .navlinks a:hover{color:var(--text);}
-  .nav-cta{font-size:13px;font-weight:600;background:var(--blue);color:#08101f;padding:9px 16px;border-radius:6px;}
-  @media (max-width:700px){.navlinks{display:none;}}
+  .nav-cta{font-size:13px;font-weight:700;background:var(--grad);color:#060a14;padding:9px 18px;border-radius:999px;transition:transform .2s, box-shadow .2s;}
+  .nav-cta:hover{transform:translateY(-1px);box-shadow:0 6px 24px rgba(91,140,255,0.35);}
+  @media (max-width:720px){.navlinks{display:none;}}
 
   /* HERO */
-  .hero{padding:64px 0 56px;text-align:center;}
-  .avatar{
-    width:112px;height:112px;border-radius:50%;
-    object-fit:cover;margin:0 auto 20px;
-    border:3px solid var(--border);
-  }
-  .badge{
-    display:inline-flex;align-items:center;gap:7px;
-    font-size:13px;font-weight:600;color:var(--green);
-    background:rgba(62,207,142,0.08);border:1px solid rgba(62,207,142,0.3);
-    padding:6px 14px;border-radius:20px;margin-bottom:20px;
-  }
+  .hero{padding:84px 0 64px;text-align:center;}
+  .avatar-wrap{position:relative;width:132px;height:132px;margin:0 auto 26px;}
+  .avatar-wrap::before{content:"";position:absolute;inset:-4px;border-radius:50%;background:var(--grad);opacity:.9;}
+  .avatar{position:relative;width:132px;height:132px;border-radius:50%;object-fit:cover;border:4px solid var(--bg);}
+  .badge{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--green);
+    background:rgba(62,207,142,0.08);border:1px solid rgba(62,207,142,0.32);padding:6px 16px;border-radius:999px;margin-bottom:22px;}
   .badge .dot{width:7px;height:7px;border-radius:50%;background:var(--green);animation:pulse 2s infinite;}
-  @keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.35;}}
-  h1{font-size:clamp(28px,4vw,38px);font-weight:800;letter-spacing:-0.02em;margin-bottom:10px;}
-  .role{font-size:16px;color:var(--blue);font-weight:600;margin-bottom:14px;}
-  .lede{font-size:15.5px;color:var(--text-dim);max-width:540px;margin:0 auto 28px;}
-  .cta-row{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;}
-  .btn{font-size:14px;font-weight:600;padding:12px 22px;border-radius:8px;transition:all .2s ease;}
-  .btn-primary{background:var(--blue);color:#08101f;}
-  .btn-primary:hover{opacity:0.9;}
-  .btn-ghost{border:1px solid var(--border);color:var(--text);}
-  .btn-ghost:hover{border-color:var(--blue);color:var(--blue);}
+  @keyframes pulse{0%,100%{opacity:1;}50%{opacity:.3;}}
+  h1{font-family:'Sora',sans-serif;font-size:clamp(34px,6vw,56px);font-weight:800;letter-spacing:-0.03em;line-height:1.08;margin-bottom:14px;}
+  h1 .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .role{font-size:17px;color:var(--dim);font-weight:600;margin-bottom:16px;}
+  .role b{color:var(--text);}
+  .lede{font-size:16.5px;color:var(--dim);max-width:620px;margin:0 auto 34px;}
+  .cta-row{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-bottom:52px;}
+  .btn{font-size:14.5px;font-weight:700;padding:13px 28px;border-radius:999px;transition:all .2s ease;}
+  .btn-primary{background:var(--grad);color:#060a14;}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 32px rgba(91,140,255,0.4);}
+  .btn-ghost{border:1px solid var(--card-border);color:var(--text);background:var(--card);}
+  .btn-ghost:hover{border-color:var(--blue);color:var(--blue);transform:translateY(-2px);}
 
-  /* SECTION */
-  .section{padding:52px 0;border-top:1px solid var(--border);}
-  .sec-title{font-size:22px;font-weight:700;margin-bottom:28px;}
+  /* STATS */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;max-width:860px;margin:0 auto;}
+  .stat{background:var(--card);border:1px solid var(--card-border);border-radius:16px;padding:22px 12px;backdrop-filter:blur(6px);}
+  .stat .num{font-family:'Sora',sans-serif;font-size:26px;font-weight:800;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .stat .lbl{font-size:12.5px;color:var(--dim);margin-top:4px;line-height:1.4;}
+  @media (max-width:720px){.stats{grid-template-columns:repeat(2,1fr);}}
+
+  /* SECTIONS */
+  .section{padding:68px 0 8px;}
+  .sec-label{font-size:12.5px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--cyan);margin-bottom:10px;}
+  .sec-title{font-family:'Sora',sans-serif;font-size:clamp(24px,3.4vw,32px);font-weight:800;letter-spacing:-0.02em;margin-bottom:34px;}
+
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease;}
+  .reveal.in{opacity:1;transform:none;}
 
   /* ABOUT */
-  .about p{color:var(--text-dim);font-size:15px;margin-bottom:14px;}
-  .about strong{color:var(--text);}
+  .about-card{background:var(--card);border:1px solid var(--card-border);border-radius:20px;padding:34px;backdrop-filter:blur(6px);}
+  .about-card p{color:var(--dim);font-size:15.5px;margin-bottom:14px;}
+  .about-card p:last-child{margin-bottom:0;}
+  .about-card strong{color:var(--text);}
 
   /* SKILLS */
-  .skill-group{margin-bottom:24px;}
+  .skill-group{margin-bottom:26px;}
   .skill-group:last-child{margin-bottom:0;}
-  .skill-group h4{font-size:13px;color:var(--text-faint);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:12px;}
+  .skill-group h4{font-size:13px;color:var(--faint);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:12px;font-weight:700;}
   .pill-row{display:flex;flex-wrap:wrap;gap:8px;}
-  .pill{font-size:13.5px;color:var(--text);background:var(--card);border:1px solid var(--border);padding:7px 14px;border-radius:20px;}
+  .pill{font-size:13.5px;font-weight:500;color:var(--text);background:var(--card);border:1px solid var(--card-border);padding:7px 15px;border-radius:999px;transition:all .2s;}
+  .pill:hover{border-color:var(--blue);color:var(--cyan);transform:translateY(-1px);}
 
   /* PROJECTS */
-  .proj-grid{display:flex;flex-direction:column;gap:14px;}
-  .proj-card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:22px;}
-  .proj-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:8px;}
-  .proj-card h3{font-size:16px;font-weight:700;}
-  .proj-tag{font-size:11px;color:var(--blue);background:var(--blue-soft);padding:3px 10px;border-radius:12px;font-weight:600;}
-  .proj-card p{font-size:14px;color:var(--text-dim);margin-bottom:12px;}
-  .proj-stack{font-size:12.5px;color:var(--text-faint);}
+  .proj-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  @media (max-width:760px){.proj-grid{grid-template-columns:1fr;}}
+  .proj-card{background:var(--card);border:1px solid var(--card-border);border-radius:18px;padding:26px;backdrop-filter:blur(6px);
+    transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease;display:flex;flex-direction:column;}
+  .proj-card:hover{transform:translateY(-4px);border-color:rgba(91,140,255,0.45);box-shadow:0 16px 40px rgba(0,0,0,0.45);}
+  .proj-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:10px;}
+  .proj-card h3{font-family:'Sora',sans-serif;font-size:16.5px;font-weight:700;line-height:1.35;}
+  .proj-card h3 a:hover{color:var(--cyan);}
+  .proj-tag{flex:none;font-size:11px;font-weight:700;color:var(--cyan);background:rgba(34,211,238,0.09);
+    border:1px solid rgba(34,211,238,0.25);padding:3px 10px;border-radius:999px;}
+  .proj-card p{font-size:14px;color:var(--dim);margin-bottom:16px;flex:1;}
+  .proj-card p b{color:var(--text);}
+  .proj-stack{font-size:12.5px;color:var(--faint);border-top:1px solid var(--card-border);padding-top:14px;}
+  .proj-link{font-size:13px;font-weight:700;color:var(--blue);margin-top:12px;display:inline-block;}
+  .proj-link:hover{color:var(--cyan);}
 
   /* EXPERIENCE */
-  .exp-item{padding:18px 0;border-bottom:1px solid var(--border);}
-  .exp-item:last-child{border-bottom:none;padding-bottom:0;}
-  .exp-item:first-child{padding-top:0;}
-  .exp-date{font-size:12.5px;color:var(--blue);font-weight:600;margin-bottom:4px;}
-  .exp-item h3{font-size:15.5px;font-weight:700;margin-bottom:2px;}
-  .exp-item .org{font-size:14px;color:var(--text-dim);margin-bottom:6px;}
-  .exp-item p{font-size:13.5px;color:var(--text-faint);}
+  .timeline{position:relative;padding-left:26px;}
+  .timeline::before{content:"";position:absolute;left:6px;top:8px;bottom:8px;width:2px;
+    background:linear-gradient(180deg,var(--blue),var(--cyan),var(--violet));opacity:.5;border-radius:2px;}
+  .exp-item{position:relative;padding:0 0 30px;}
+  .exp-item:last-child{padding-bottom:6px;}
+  .exp-item::before{content:"";position:absolute;left:-26px;top:7px;width:14px;height:14px;border-radius:50%;
+    background:var(--bg);border:3px solid var(--blue);}
+  .exp-date{font-size:12.5px;color:var(--cyan);font-weight:700;letter-spacing:0.04em;margin-bottom:4px;}
+  .exp-item h3{font-family:'Sora',sans-serif;font-size:16.5px;font-weight:700;}
+  .exp-item .org{font-size:14.5px;color:var(--dim);font-weight:600;margin-bottom:6px;}
+  .exp-item p{font-size:14px;color:var(--faint);max-width:720px;}
 
   /* CONTACT */
-  .contact-box{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:44px 32px;text-align:center;}
-  .contact-box h2{font-size:22px;margin-bottom:10px;font-weight:700;}
-  .contact-box > p{color:var(--text-dim);margin-bottom:26px;font-size:14.5px;}
-  .contact-links{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-bottom:24px;}
-  .contact-info{display:flex;justify-content:center;gap:28px;flex-wrap:wrap;font-size:13.5px;color:var(--text-dim);}
-  .contact-info a:hover{color:var(--blue);}
+  .contact-box{position:relative;background:var(--card);border:1px solid var(--card-border);border-radius:24px;
+    padding:54px 34px;text-align:center;overflow:hidden;backdrop-filter:blur(6px);}
+  .contact-box::before{content:"";position:absolute;inset:0;
+    background:radial-gradient(520px 240px at 50% -10%, rgba(91,140,255,0.18), transparent 65%);pointer-events:none;}
+  .contact-box h2{font-family:'Sora',sans-serif;font-size:clamp(24px,3.6vw,34px);font-weight:800;letter-spacing:-0.02em;margin-bottom:12px;position:relative;}
+  .contact-box h2 .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .contact-box > p{color:var(--dim);margin-bottom:30px;font-size:15px;position:relative;}
+  .contact-links{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-bottom:26px;position:relative;}
+  .contact-info{display:flex;justify-content:center;gap:26px;flex-wrap:wrap;font-size:13.5px;color:var(--dim);position:relative;}
+  .contact-info a:hover{color:var(--cyan);}
 
-  footer{padding:28px 0;border-top:1px solid var(--border);text-align:center;font-size:12.5px;color:var(--text-faint);}
+  footer{padding:34px 0 40px;text-align:center;font-size:13px;color:var(--faint);}
+  footer .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:700;}
 
   @media (max-width:600px){
-    .hero{padding:48px 0 40px;}
-    .section{padding:40px 0;}
-    .contact-box{padding:32px 20px;}
+    .hero{padding:56px 0 48px;}
+    .section{padding:52px 0 4px;}
+    .about-card{padding:26px;}
+    .contact-box{padding:40px 22px;}
   }
 </style>
 </head>
 <body>
+<div class="glow"></div>
 
 <nav>
   <div class="wrap">
-    <div class="brand">M. Rizwan</div>
+    <div class="brand">M. <span>Rizwan</span></div>
     <div class="navlinks">
-      <a href="#about">about</a>
-      <a href="#skills">skills</a>
-      <a href="#certifications">certifications</a>
-      <a href="#work">work</a>
-      <a href="#experience">experience</a>
-      <a href="#achievements">achievements</a>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#work">Work</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
     </div>
-    <a href="https://wa.me/923137033662" target="_blank" class="nav-cta">WhatsApp</a>
+    <a href="https://wa.me/923137033662" target="_blank" rel="noopener" class="nav-cta">WhatsApp</a>
   </div>
 </nav>
 
 <header class="hero">
   <div class="wrap">
-    <img src="profile.jpg" alt="Muhammad Rizwan" class="avatar">
+    <div class="avatar-wrap"><img src="profile.jpg" alt="Muhammad Rizwan" class="avatar"></div>
     <div class="badge"><span class="dot"></span>Open to Work</div>
-    <h1>Muhammad Rizwan</h1>
-    <div class="role">AI/ML Engineer — Lahore, Pakistan</div>
-    <p class="lede">I build multi-agent systems, computer vision, and generative AI products — end to end, from research to production.</p>
+    <h1>Muhammad <span class="grad">Rizwan</span></h1>
+    <div class="role"><b>AI/ML Engineer</b> · Lahore, Pakistan</div>
+    <p class="lede">I build end-to-end AI systems — multilingual NLP, RAG pipelines, computer vision and production APIs — from research to deployment.</p>
     <div class="cta-row">
-      <a href="#work" class="btn btn-primary">View Work</a>
+      <a href="#work" class="btn btn-primary">View My Work</a>
       <a href="mailto:rizwan01107@gmail.com" class="btn btn-ghost">Contact Me</a>
+      <a href="https://github.com/rizz01107" target="_blank" rel="noopener" class="btn btn-ghost">GitHub</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="num">99.07%</div><div class="lbl">MangoLeafScan test accuracy, group-aware split</div></div>
+      <div class="stat"><div class="num">0.976</div><div class="lbl">MARS-NLP macro-F1, English + Roman Urdu</div></div>
+      <div class="stat"><div class="num">92.1%</div><div class="lbl">GuardAI bilingual scam detection</div></div>
+      <div class="stat"><div class="num">75</div><div class="lbl">Automated tests in the MangoLeafScan app</div></div>
     </div>
   </div>
 </header>
 
-<section class="section about" id="about">
-  <div class="wrap">
-    <h2 class="sec-title">About</h2>
-    <p><strong>AI/ML Engineer and BS Artificial Intelligence graduate</strong> from The Islamia University of Bahawalpur (2022–2026).</p>
-    <p>I build practical AI systems across <strong>machine learning, NLP, computer vision, and generative AI</strong>—from model development to API-based applications. My work includes bilingual scam detection, mango-leaf disease classification, pose-based fitness coaching, and the <strong>MARS-NLP research project</strong> on multilingual scam-message classification.</p>
-    <p>My engineering toolkit includes Python, scikit-learn, TensorFlow/Keras, PyTorch, OpenCV, FastAPI, Flask, Docker, and Git/GitHub. I’m interested in entry-level AI/ML engineering roles, internships, contract work, and remote opportunities.</p>
+<section class="section" id="about">
+  <div class="wrap reveal">
+    <div class="sec-label">About</div>
+    <h2 class="sec-title">AI that ships, measured honestly</h2>
+    <div class="about-card">
+      <p><strong>AI/ML Engineer and BS Artificial Intelligence graduate</strong> from The Islamia University of Bahawalpur (2022–2026), based in Lahore, Pakistan.</p>
+      <p>My specialty is <strong>multilingual AI for English and Roman Urdu</strong> — a space most models handle poorly — together with <strong>RAG pipelines, computer vision and robust ML evaluation</strong>. I care about honest numbers: held-out test sets, leakage audits and error analysis, not inflated demos.</p>
+      <p>I build complete systems with Python, PyTorch, TensorFlow/Keras, scikit-learn, OpenCV, FastAPI, Flask, Node.js, Docker and Google Cloud. Open to <strong>AI/ML Engineer roles, internships, contract and remote work</strong>, in Pakistan and internationally.</p>
+    </div>
   </div>
 </section>
 
 <section class="section" id="skills">
-  <div class="wrap">
-    <h2 class="sec-title">Skills</h2>
+  <div class="wrap reveal">
+    <div class="sec-label">Skills</div>
+    <h2 class="sec-title">Tech stack</h2>
     <div class="skill-group">
       <h4>Programming & Machine Learning</h4>
       <div class="pill-row">
-        <span class="pill">Python</span><span class="pill">SQL</span><span class="pill">Machine Learning</span><span class="pill">Deep Learning</span><span class="pill">Classification</span><span class="pill">Model Evaluation</span><span class="pill">Scikit-learn</span><span class="pill">TensorFlow / Keras</span><span class="pill">PyTorch</span>
+        <span class="pill">Python</span><span class="pill">SQL</span><span class="pill">JavaScript</span><span class="pill">Machine Learning</span><span class="pill">Deep Learning</span><span class="pill">Model Evaluation</span><span class="pill">scikit-learn</span><span class="pill">TensorFlow / Keras</span><span class="pill">PyTorch</span>
       </div>
     </div>
     <div class="skill-group">
       <h4>NLP & Generative AI</h4>
       <div class="pill-row">
-        <span class="pill">NLP</span><span class="pill">LLM Applications</span><span class="pill">RAG Concepts</span><span class="pill">Prompt Engineering</span><span class="pill">Google Gemini API</span><span class="pill">Groq API</span><span class="pill">Bilingual Text Classification</span>
+        <span class="pill">NLP</span><span class="pill">LLM Applications</span><span class="pill">RAG Pipelines</span><span class="pill">Prompt Engineering</span><span class="pill">Google Gemini API</span><span class="pill">Groq API</span><span class="pill">Hugging Face</span><span class="pill">Bilingual Text Classification</span>
       </div>
     </div>
     <div class="skill-group">
       <h4>Computer Vision</h4>
       <div class="pill-row">
-        <span class="pill">YOLOv8 / YOLOv11</span><span class="pill">MediaPipe</span><span class="pill">OpenCV</span><span class="pill">MobileNetV2</span><span class="pill">Pose Estimation</span>
+        <span class="pill">YOLOv8 / YOLOv11</span><span class="pill">MediaPipe</span><span class="pill">OpenCV</span><span class="pill">MobileNetV2</span><span class="pill">Pose Estimation</span><span class="pill">Transfer Learning</span>
       </div>
     </div>
     <div class="skill-group">
-      <h4>Backend & Infra</h4>
+      <h4>Backend & Infrastructure</h4>
       <div class="pill-row">
-        <span class="pill">FastAPI</span>
-        <span class="pill">Flask</span>
-        <span class="pill">Docker</span>
-        <span class="pill">Google Cloud Run</span>
-        <span class="pill">WebSockets</span>
-        <span class="pill">SQLite / MongoDB</span>
+        <span class="pill">FastAPI</span><span class="pill">Flask</span><span class="pill">Node.js / Express</span><span class="pill">REST APIs</span><span class="pill">WebSockets</span><span class="pill">Docker</span><span class="pill">Google Cloud Run</span><span class="pill">MongoDB</span><span class="pill">SQLite</span><span class="pill">Git / GitHub</span>
       </div>
     </div>
   </div>
 </section>
 
 <section class="section" id="work">
-  <div class="wrap">
-    <h2 class="sec-title">Selected Projects & Research</h2>
+  <div class="wrap reveal">
+    <div class="sec-label">Selected Work</div>
+    <h2 class="sec-title">Projects & research</h2>
     <div class="proj-grid">
       <div class="proj-card">
         <div class="proj-top"><h3><a href="https://github.com/rizz01107/MARS-NLP" target="_blank" rel="noopener">MARS-NLP — Multilingual Scam-Message Classification</a></h3><span class="proj-tag">Research · NLP</span></div>
-        <p>Research project studying multilingual scam-message classification with classical ML baselines and transformer-model comparisons. The public repository includes the project code, documented results, release materials, and manuscript files. This work is a research project and is not presented as a published paper.</p>
-        <div class="proj-stack">Python · NLP · scikit-learn · Transformers · Evaluation & Error Analysis</div>
-      </div>
-      <div class="proj-card">
-        <div class="proj-top"><h3><a href="https://github.com/rizz01107/GuardAI" target="_blank" rel="noopener">GuardAI</a></h3><span class="proj-tag">NLP · Security</span></div>
-        <p>Bilingual English and Roman Urdu scam/fraud message detection using TF-IDF and Random Forest, with a Flask application and SQLite-backed history. The project focuses on SMS and messaging text.</p>
-        <div class="proj-stack">Python · scikit-learn · TF-IDF · Random Forest · Flask · SQLite</div>
+        <p>Scam-message classification for <b>English + Roman Urdu</b>: 6,160 messages, 52,031 perturbed variants for robustness testing. Character TF-IDF reached <b>0.976 macro-F1</b>, beating XLM-R (0.972). Research project with documented experiments and manuscript; not yet journal-published.</p>
+        <div class="proj-stack">Python · scikit-learn · XLM-R · Robust Evaluation</div>
+        <a class="proj-link" href="https://github.com/rizz01107/MARS-NLP" target="_blank" rel="noopener">View on GitHub →</a>
       </div>
       <div class="proj-card">
         <div class="proj-top"><h3><a href="https://github.com/rizz01107/Mango-Leaf-Disease-Detection" target="_blank" rel="noopener">MangoLeafScan AI</a></h3><span class="proj-tag">AgriTech · Deep Learning</span></div>
-        <p>Final-year project for mango-leaf disease classification using transfer learning with MobileNetV2. The project reports 92.1% accuracy across nine disease/health categories and uses a Flask-based application.</p>
-        <div class="proj-stack">Python · TensorFlow/Keras · MobileNetV2 · Flask · Computer Vision</div>
+        <p>Final-year project: mango leaf disease detection across <b>8 classes</b> with MobileNetV2 transfer learning. <b>99.07% accuracy</b> (642/648) on a group-aware held-out test split, full leakage audit, and a Flask app with auth, history, admin and <b>75 tests</b>.</p>
+        <div class="proj-stack">TensorFlow/Keras · MobileNetV2 · Flask · SQLite</div>
+        <a class="proj-link" href="https://github.com/rizz01107/Mango-Leaf-Disease-Detection" target="_blank" rel="noopener">View on GitHub →</a>
+      </div>
+      <div class="proj-card">
+        <div class="proj-top"><h3><a href="https://github.com/rizz01107/GuardAI" target="_blank" rel="noopener">GuardAI</a></h3><span class="proj-tag">NLP · Security</span></div>
+        <p>Bilingual <b>English + Roman Urdu</b> scam & fraud detection built at Samsung Innovation Campus: TF-IDF + Random Forest at <b>92.1% accuracy</b> on 9,120+ samples, with a Flask dashboard and SQLite-backed history.</p>
+        <div class="proj-stack">Python · scikit-learn · TF-IDF · Flask · SQLite</div>
+        <a class="proj-link" href="https://github.com/rizz01107/GuardAI" target="_blank" rel="noopener">View on GitHub →</a>
+      </div>
+      <div class="proj-card">
+        <div class="proj-top"><h3><a href="https://github.com/rizz01107/VERITAS-RAG" target="_blank" rel="noopener">VERITAS-RAG</a></h3><span class="proj-tag">GenAI · RAG</span></div>
+        <p>Evidence-aware scientific RAG with <b>claim-level hallucination and citation verification</b> — answers are checked against retrieved sources instead of trusted blindly.</p>
+        <div class="proj-stack">Python · LLM APIs · Retrieval · Evaluation</div>
+        <a class="proj-link" href="https://github.com/rizz01107/VERITAS-RAG" target="_blank" rel="noopener">View on GitHub →</a>
       </div>
       <div class="proj-card">
         <div class="proj-top"><h3><a href="https://github.com/rizz01107/rizwan-ai-companion" target="_blank" rel="noopener">Rizwan AI Companion</a></h3><span class="proj-tag">Conversational AI</span></div>
-        <p>Conversational assistant project with a FastAPI backend, chat history, mood/emotion signals, and support planned for English, Urdu, and Roman Urdu interactions.</p>
-        <div class="proj-stack">Python · FastAPI · NLP · REST APIs</div>
-      </div>
-      <div class="proj-card">
-        <div class="proj-top"><h3><a href="https://github.com/rizz01107/RepSense-AI" target="_blank" rel="noopener">RepSense-AI — Smart Fitness Coach</a></h3><span class="proj-tag">Real-Time Computer Vision</span></div>
-        <p>AI fitness-coaching application combining pose estimation, repetition counting, and live feedback to support exercise-form analysis.</p>
-        <div class="proj-stack">YOLOv8 · MediaPipe · FastAPI · React · WebSockets</div>
+        <p>Conversational AI with a FastAPI backend and Groq Cloud LLM: personality & mood analytics in <b>English + Roman Urdu</b>, a custom memory engine for context-aware chat, and AI image generation.</p>
+        <div class="proj-stack">FastAPI · Groq Cloud · REST APIs</div>
+        <a class="proj-link" href="https://github.com/rizz01107/rizwan-ai-companion" target="_blank" rel="noopener">View on GitHub →</a>
       </div>
       <div class="proj-card">
         <div class="proj-top"><h3><a href="https://github.com/rizz01107/EducationXAI" target="_blank" rel="noopener">EducationXAI</a></h3><span class="proj-tag">EdTech · GenAI</span></div>
-        <p>AI-powered learning project using the Gemini API to support educational content discovery, learning roadmaps, and progress features.</p>
-        <div class="proj-stack">JavaScript · Gemini API · Web Development</div>
+        <p>AI learning platform built for AI Seekho 2026: thousands of YouTube courses organized by topic, <b>Gemini summaries, difficulty scoring</b> and an AI roadmap generator. Full-stack app deployed on <b>Google Cloud Run</b> with Docker.</p>
+        <div class="proj-stack">Node.js · Express · MongoDB · Gemini API · Docker</div>
+        <a class="proj-link" href="https://github.com/rizz01107/EducationXAI" target="_blank" rel="noopener">View on GitHub →</a>
+      </div>
+      <div class="proj-card">
+        <div class="proj-top"><h3><a href="https://github.com/rizz01107/RepSense-AI" target="_blank" rel="noopener">RepSense-AI — Smart Fitness Coach</a></h3><span class="proj-tag">Real-Time CV</span></div>
+        <p>AI fitness coach combining pose estimation, repetition counting and live form feedback for exercise analysis.</p>
+        <div class="proj-stack">MediaPipe · OpenCV · FastAPI · WebSockets</div>
+        <a class="proj-link" href="https://github.com/rizz01107/RepSense-AI" target="_blank" rel="noopener">View on GitHub →</a>
       </div>
       <div class="proj-card">
         <div class="proj-top"><h3><a href="https://github.com/rizz01107/Mobile-Phone-Detection-YOLOv11" target="_blank" rel="noopener">Mobile Phone Detection — YOLOv11</a></h3><span class="proj-tag">Object Detection</span></div>
-        <p>Custom object-detection project for identifying mobile phones in images or video frames using a fine-tuned YOLO model.</p>
+        <p>Real-time mobile phone detection with a custom-trained YOLOv11 model at <b>87.7% mAP50</b>.</p>
         <div class="proj-stack">Python · Ultralytics YOLOv11 · OpenCV</div>
+        <a class="proj-link" href="https://github.com/rizz01107/Mobile-Phone-Detection-YOLOv11" target="_blank" rel="noopener">View on GitHub →</a>
       </div>
     </div>
   </div>
 </section>
 
 <section class="section" id="experience">
-  <div class="wrap">
-    <h2 class="sec-title">Experience & Education</h2>
-    <div class="exp-item">
-      <div class="exp-date">2026 · COMPLETED</div>
-      <h3>Machine Learning Intern</h3>
-      <div class="org">FlyRank AI</div>
-      <p>Completed internship assignments and capstone work; project deliverables were accepted. Recommendation and evaluation documents were received.</p>
-    </div>
-    <div class="exp-item">
-      <div class="exp-date">2026</div>
-      <h3>AI Engineering Trainee</h3>
-      <div class="org">Samsung Innovation Campus (SIC), Lahore</div>
-      <p>AI/ML learning track covering machine learning, deep learning, mathematics, and applied project work, including the GuardAI bilingual scam-detection capstone.</p>
-    </div>
-    <div class="exp-item">
-      <div class="exp-date">2022 — 2026</div>
-      <h3>BS, Artificial Intelligence</h3>
-      <div class="org">The Islamia University of Bahawalpur</div>
-      <p>Graduated in Artificial Intelligence. Final-year project: MangoLeafScan AI.</p>
+  <div class="wrap reveal">
+    <div class="sec-label">Journey</div>
+    <h2 class="sec-title">Experience & education</h2>
+    <div class="timeline">
+      <div class="exp-item">
+        <div class="exp-date">2026 · COMPLETED</div>
+        <h3>Machine Learning Engineering Intern</h3>
+        <div class="org">FlyRank.ai</div>
+        <p>Search-intelligence ML pipeline work and capstone project; deliverables accepted with recommendation and evaluation documents.</p>
+      </div>
+      <div class="exp-item">
+        <div class="exp-date">2026</div>
+        <h3>AI/ML Trainee</h3>
+        <div class="org">Samsung Innovation Campus</div>
+        <p>AI & Machine Learning program covering ML, deep learning and applied projects, including the GuardAI bilingual scam-detection capstone.</p>
+      </div>
+      <div class="exp-item">
+        <div class="exp-date">2024</div>
+        <h3>AI Intern</h3>
+        <div class="org">DevVerse</div>
+        <p>Applied AI internship work in a product team setting.</p>
+      </div>
+      <div class="exp-item">
+        <div class="exp-date">2022 — 2026</div>
+        <h3>BS, Artificial Intelligence</h3>
+        <div class="org">The Islamia University of Bahawalpur</div>
+        <p>Graduated in Artificial Intelligence. Final-year project: MangoLeafScan AI. Active in the university cricket team and AI workshops.</p>
+      </div>
     </div>
   </div>
 </section>
 
 <section class="section" id="certifications">
-  <div class="wrap">
-    <h2 class="sec-title">Certifications & Learning</h2>
-    <div class="skill-group">
-      <div class="pill-row">
-        <span class="pill">Google AI Essentials</span>
-        <span class="pill">Crash Course on Python — Google</span>
-        <span class="pill">Introduction to Generative AI — Google Cloud Skills Boost</span>
-        <span class="pill">Google Developer Program — AI Seekho Silver Tier</span>
-        <span class="pill">Kaggle Learn — Python</span>
-      </div>
-      <p style="color:var(--text-faint);font-size:13px;margin-top:14px;">Only credentials and learning programs currently documented in my records are listed here. Additional certificates can be added with their verified titles and links.</p>
+  <div class="wrap reveal">
+    <div class="sec-label">Credentials</div>
+    <h2 class="sec-title">Certifications & learning</h2>
+    <div class="pill-row">
+      <span class="pill">Machine Learning Specialization — Stanford Online</span>
+      <span class="pill">Probability for AI — Stanford</span>
+      <span class="pill">Google AI Essentials</span>
+      <span class="pill">Introduction to Generative AI — Google Cloud Skills Boost</span>
+      <span class="pill">Google Developer Program — AI Seekho Silver Tier</span>
+      <span class="pill">Crash Course on Python — Google</span>
+      <span class="pill">Kaggle Learn — Python</span>
     </div>
   </div>
 </section>
 
-<section class="section" id="achievements">
-  <div class="wrap">
-    <h2 class="sec-title">Highlights</h2>
-    <div class="exp-item">
-      <div class="exp-date">2026</div>
-      <h3>AI Seekho — Silver Tier</h3>
-      <div class="org">Google Developer Program</div>
-      <p>Silver-tier participation in the AI Seekho learning program.</p>
-    </div>
-    <div class="exp-item">
-      <div class="exp-date">2026</div>
-      <h3>MARS-NLP Research Release</h3>
-      <div class="org">Public GitHub repository</div>
-      <p>Released project code, experiment documentation, and manuscript materials for a multilingual scam-message classification research project. Journal publication status: not yet published.</p>
-    </div>
-  </div>
-</section>
-
-<section class="section" id="cocurricular">
-  <div class="wrap">
-    <h2 class="sec-title">Co-Curricular Activities</h2>
-    <div class="skill-group">
-      <div class="pill-row">
-        <span class="pill">Cricket</span>
-        <span class="pill">AI / Tech Workshops</span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section" id="contact">
-  <div class="wrap">
+<section class="section" id="contact" style="padding-bottom:72px;">
+  <div class="wrap reveal">
     <div class="contact-box">
-      <h2>Let's build something.</h2>
-      <p>Open to full-time, contract, and remote AI/ML roles — Pakistan and internationally.</p>
+      <h2>Let's build <span class="grad">something intelligent.</span></h2>
+      <p>Open to full-time, contract and remote AI/ML roles — Pakistan and internationally.</p>
       <div class="contact-links">
         <a href="mailto:rizwan01107@gmail.com" class="btn btn-primary">Email Me</a>
-        <a href="https://wa.me/923137033662" target="_blank" class="btn btn-ghost">WhatsApp</a>
-        <a href="https://www.linkedin.com/in/rizz01107" target="_blank" class="btn btn-ghost">LinkedIn</a>
-        <a href="https://github.com/rizz01107" target="_blank" class="btn btn-ghost">GitHub</a>
+        <a href="https://wa.me/923137033662" target="_blank" rel="noopener" class="btn btn-ghost">WhatsApp</a>
+        <a href="https://www.linkedin.com/in/rizz01107" target="_blank" rel="noopener" class="btn btn-ghost">LinkedIn</a>
+        <a href="https://github.com/rizz01107" target="_blank" rel="noopener" class="btn btn-ghost">GitHub</a>
       </div>
       <div class="contact-info">
         <a href="mailto:rizwan01107@gmail.com">rizwan01107@gmail.com</a>
         <a href="tel:+923137033662">+92 313 7033662</a>
-        <a href="https://www.fiverr.com/s/7YRGP3y" target="_blank">Fiverr</a>
-        <a href="https://www.upwork.com/freelancers/~01438ba0acd2be3d9b" target="_blank">Upwork</a>
+        <a href="https://www.fiverr.com/s/7YRGP3y" target="_blank" rel="noopener">Fiverr</a>
+        <a href="https://www.upwork.com/freelancers/~01438ba0acd2be3d9b" target="_blank" rel="noopener">Upwork</a>
       </div>
     </div>
   </div>
 </section>
 
 <footer>
-  © 2026 Muhammad Rizwan — Lahore, Pakistan
+  © 2026 <span class="grad">Muhammad Rizwan</span> — Lahore, Pakistan · Built with HTML, CSS & JavaScript
 </footer>
+
+<script>
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
 
 </body>
 </html>
