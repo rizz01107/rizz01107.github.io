@@ -8,7 +8,7 @@ AI/ML graduate from The Islamia University of Bahawalpur (2022–2026), focused 
 
 - **[MARS-NLP](https://github.com/rizz01107/MARS-NLP)** — Research project on multilingual scam-message classification. Repository includes code, documented experiment results, and manuscript materials. Not yet published in a journal.
 - **[GuardAI](https://github.com/rizz01107/GuardAI)** — English/Roman Urdu scam and fraud message detection using TF-IDF and Random Forest, with a Flask application.
-- **[Mango Leaf Disease Detection](https://github.com/rizz01107/Mango-Leaf-Disease-Detection)** — Final-year computer-vision project using MobileNetV2 transfer learning; reported 92.1% accuracy across nine categories.
+- **[Mango Leaf Disease Detection](https://github.com/rizz01107/Mango-Leaf-Disease-Detection)** — Final-year computer-vision project using MobileNetV2 transfer learning; 99.07% accuracy (642/648) across 8 classes on a group-aware held-out split.
 - **[Rizwan AI Companion](https://github.com/rizz01107/rizwan-ai-companion)** — FastAPI conversational assistant project with chat-history and emotion-related features.
 - **[RepSense-AI](https://github.com/rizz01107/RepSense-AI)** — AI fitness-coaching project using pose estimation and repetition counting.
 - **[EducationXAI](https://github.com/rizz01107/EducationXAI)** — AI-assisted educational learning project.
